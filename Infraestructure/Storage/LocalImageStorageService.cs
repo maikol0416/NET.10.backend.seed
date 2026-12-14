@@ -5,14 +5,14 @@ namespace Infraestructure.Storage;
 
 /// <summary>
 /// Implementación local (disco) del puerto IImageStorageService. Guarda el archivo
-/// bajo wwwroot/uploads/physical-structures del proyecto Api (content root del
+/// bajo wwwroot/uploads del proyecto Api (content root del
 /// proceso en ejecución) para que quede servible como archivo estático, y retorna
 /// la URL absoluta (esquema + host de la petición actual) para que el front pueda
 /// usarla directamente sin tener que armarla.
 /// </summary>
 public class LocalImageStorageService : IImageStorageService
 {
-    private const string RelativeFolder = "uploads/physical-structures";
+    private const string RelativeFolder = "uploads";
 
     private readonly IHttpContextAccessor _httpContextAccessor;
 

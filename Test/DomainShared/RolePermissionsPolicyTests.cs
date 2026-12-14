@@ -33,7 +33,7 @@ public class RolePermissionsPolicyTests
     [Fact]
     public void Resolve_ForAdministrator_ShouldReturnAllModules_RegardlessOfAssignedPermissions()
     {
-        var resolved = RolePermissionsPolicy.Resolve("Administrator", [ModuleEnum.Owner]);
+        var resolved = RolePermissionsPolicy.Resolve("Administrator", [ModuleEnum.Test]);
 
         resolved.Should().BeEquivalentTo(Enum.GetValues<ModuleEnum>(),
             "Administrator tiene acceso a todos los módulos sin importar lo que tenga asignado explícitamente.");
@@ -50,7 +50,7 @@ public class RolePermissionsPolicyTests
     [Fact]
     public void Resolve_ForNonAdministratorRole_ShouldReturnExactlyAssignedPermissions()
     {
-        var assigned = new[] { ModuleEnum.Owner, ModuleEnum.PhysicalStructure };
+        var assigned = new[] { ModuleEnum.Test, ModuleEnum.Users };
 
         var resolved = RolePermissionsPolicy.Resolve("Supervisor", assigned);
 

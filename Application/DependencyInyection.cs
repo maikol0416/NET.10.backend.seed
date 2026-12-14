@@ -5,9 +5,7 @@ using Application.Base;
 using Application.Dto;
 using Application.Service;
 using Application.Validator;
-using Domain.BoundedContext.Properties;
-using Domain.BoundedContext.DocumentManagement;
-using Domain.BoundedContext.People;
+using Domain.BoundedContext.Sample;
 using Domain.BoundedContext.Tenancy;
 using FluentValidation;
 using MediatR;
@@ -29,28 +27,19 @@ public static class DependencyInyection
             configuration.RegisterServicesFromAssembly(assembly);
         });
 
-        services.RegisterMediatrAbstractService<PhysicalStructureService, PhysicalStructureDto, PhysicalStructureAgg, IPhysicalStructureService>();
-        services.RegisterMediatrAbstractService<DocumentService, DocumentDto, DocumentAgg, IDocumentService>();
-        services.RegisterMediatrAbstractService<OwnerService, OwnerDto, OwnerAgg, IOwnerService>();
-        services.RegisterMediatrAbstractService<GuestService, GuestDto, GuestAgg, IGuestService>();
         services.RegisterMediatrAbstractService<ManagementCompanyService, ManagementCompanyDto, ManagementCompanyAgg, IManagementCompanyService>();
+        services.RegisterMediatrAbstractService<TestService, TestDto, TestAgg, ITestService>();
 
         // Query side — servicios de solo lectura con EntityReadOnlyDbContext (NoTracking)
-        services.RegisterMediatrAbstractReadOnlyService<PhysicalStructureReadOnlyService, PhysicalStructureDto, PhysicalStructureAgg, IPhysicalStructureReadOnlyService>();
-        services.RegisterMediatrAbstractReadOnlyService<DocumentReadOnlyService, DocumentDto, DocumentAgg, IDocumentReadOnlyService>();
-        services.RegisterMediatrAbstractReadOnlyService<OwnerReadOnlyService, OwnerDto, OwnerAgg, IOwnerReadOnlyService>();
-        services.RegisterMediatrAbstractReadOnlyService<GuestReadOnlyService, GuestDto, GuestAgg, IGuestReadOnlyService>();
         services.RegisterMediatrAbstractReadOnlyService<ManagementCompanyReadOnlyService, ManagementCompanyDto, ManagementCompanyAgg, IManagementCompanyReadOnlyService>();
+        services.RegisterMediatrAbstractReadOnlyService<TestReadOnlyService, TestDto, TestAgg, ITestReadOnlyService>();
         return services;
     }
 
     public static void RegisterValidators(this IServiceCollection services)
     {
-        services.AddScoped<IValidator<PhysicalStructureDto>, PhysicalStructureValidator>();
-        services.AddScoped<IValidator<DocumentDto>, DocumentValidator>();
-        services.AddScoped<IValidator<OwnerDto>, OwnerValidator>();
-        services.AddScoped<IValidator<GuestDto>, GuestValidator>();
         services.AddScoped<IValidator<ManagementCompanyDto>, ManagementCompanyValidator>();
+        services.AddScoped<IValidator<TestDto>, TestValidator>();
 
         // Auth validators
         services.AddScoped<IValidator<AuthLoginDto>, LoginValidator>();

@@ -1,6 +1,4 @@
-using Domain.BoundedContext.DocumentManagement;
-using Domain.BoundedContext.Properties;
-using Domain.BoundedContext.People;
+using Domain.BoundedContext.Sample;
 using Domain.BoundedContext.Tenancy;
 using Domain.Ports;
 using Domain.Ports.Identity;
@@ -18,21 +16,16 @@ public abstract class EntityDBSets : DbContext
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfiguration(new PhysicalStructureConfig());
-        modelBuilder.ApplyConfiguration(new DocumentConfig());
-        modelBuilder.ApplyConfiguration(new OwnerConfig());
-        modelBuilder.ApplyConfiguration(new GuestConfig());
         modelBuilder.ApplyConfiguration(new ManagementCompanyConfig());
+        modelBuilder.ApplyConfiguration(new TestConfig());
 
-        // Multi-tenant: un usuario normal solo ve las estructuras de su propia empresa;
-        // un Administrator (usuario de plataforma) las ve todas. Solo PhysicalStructure
-        // tiene CompanyId por ahora — el resto de aggregates queda sin filtrar.
-        modelBuilder.Entity<PhysicalStructureAgg>()
-            .HasQueryFilter(p => _currentUser.IsPlatformAdministrator || p.CompanyId == _currentUser.CompanyId);
+        // Multi-tenant: un usuario normal solo ve los registros de su propia empresa;
+        // un Administrator (usuario de plataforma) los ve todos. Replica este filtro en
+        // cada agregado de negocio que tenga CompanyId (tenant-scoped).
+        modelBuilder.Entity<TestAgg>()
+            .HasQueryFilter(t => _currentUser.IsPlatformAdministrator || t.CompanyId == _currentUser.CompanyId);
     }
-    public DbSet<PhysicalStructureAgg> PhysicalStructure { get; set; }
-    public DbSet<DocumentAgg> Document { get; set; }
-    public DbSet<OwnerAgg> Owner { get; set; }
-    public DbSet<GuestAgg> Guest { get; set; }
+
     public DbSet<ManagementCompanyAgg> ManagementCompany { get; set; }
+    public DbSet<TestAgg> Test { get; set; }
 }

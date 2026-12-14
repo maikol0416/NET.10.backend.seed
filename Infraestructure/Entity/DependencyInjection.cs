@@ -8,9 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using Domain.Ports;
 using Domain.Ports.Identity;
 using Infraestructure.Identity;
-using Infraestructure.Repository.Properties;
-using Infraestructure.Repository.DocumentManagement;
-using Infraestructure.Repository.People;
+using Infraestructure.Repository.Sample;
 using Infraestructure.Repository.Tenancy;
 using Infraestructure.Storage;
 
@@ -100,18 +98,12 @@ public static class DependencyInjection
         services.AddScoped<IImageStorageService, LocalImageStorageService>();
 
         //Repository — Command side (escritura)
-        services.AddScoped<IPhysicalStructureRepository, PhysicalStructureRepository>();
-        services.AddScoped<IDocumentRepository, DocumentRepository>();
-        services.AddScoped<IOwnerRepository, OwnerRepository>();
-        services.AddScoped<IGuestRepository, GuestRepository>();
         services.AddScoped<IManagementCompanyRepository, ManagementCompanyRepository>();
+        services.AddScoped<ITestRepository, TestRepository>();
 
         //Repository — Query side (solo lectura)
-        services.AddScoped<IPhysicalStructureReadOnlyRepository, PhysicalStructureReadOnlyRepository>();
-        services.AddScoped<IDocumentReadOnlyRepository, DocumentReadOnlyRepository>();
-        services.AddScoped<IOwnerReadOnlyRepository, OwnerReadOnlyRepository>();
-        services.AddScoped<IGuestReadOnlyRepository, GuestReadOnlyRepository>();
         services.AddScoped<IManagementCompanyReadOnlyRepository, ManagementCompanyReadOnlyRepository>();
+        services.AddScoped<ITestReadOnlyRepository, TestReadOnlyRepository>();
 
         return services;
     }
