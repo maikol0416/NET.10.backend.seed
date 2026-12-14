@@ -8,11 +8,12 @@ public class OwnerAgg : AggregateRoot
 {
     public OwnerAgg() { }
 
-    public OwnerAgg(string name, string lastName, DocumentTypeEnum documentType,
+    public OwnerAgg(Guid companyId, string name, string lastName, DocumentTypeEnum documentType,
                     string documentNumber, string phoneNumber, string email,
                     int? idTermsAndCondition, string responseTermsAndCondition,
                     string mediaId) : base()
     {
+        CompanyId = companyId;
         Name = name;
         LastName = lastName;
         DocumentType = documentType;
@@ -25,6 +26,11 @@ public class OwnerAgg : AggregateRoot
         ExcecuteDomainInvariants();
     }
 
+    /// <summary>
+    /// Empresa administradora (tenant) dueña de este owner. Un owner pertenece a una sola
+    /// empresa, y esa pertenencia es inmutable una vez creada (no se "traspasa").
+    /// </summary>
+    public Guid CompanyId { get; private set; }
     public string Name { get; private set; }
     public string LastName { get; private set; }
     public DocumentTypeEnum DocumentType { get; private set; }
@@ -54,6 +60,9 @@ public class OwnerAgg : AggregateRoot
 
     protected override void ExcecuteDomainInvariants()
     {
+        if (CompanyId == Guid.Empty)
+            throw new DomainException("El propietario debe pertenecer a una empresa.");
+
         if (string.IsNullOrWhiteSpace(Name))
             throw new DomainException("El nombre no puede ser vacío o nulo.");
 

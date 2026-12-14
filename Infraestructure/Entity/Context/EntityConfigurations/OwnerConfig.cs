@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Domain.BoundedContext.People;
+using Domain.BoundedContext.Tenancy;
 
 namespace Infraestructure.Entity;
 
@@ -21,6 +22,19 @@ public class OwnerConfig : IEntityTypeConfiguration<OwnerAgg>
 
         builder.Property(p => p.UpdateAt)
             .IsRequired(false);
+
+        builder.Property(p => p.CompanyId)
+            .IsRequired();
+
+        builder.HasIndex(p => p.CompanyId);
+
+        // FK real hacia ManagementCompanies.Id — mismo patrón que PhysicalStructureConfig.
+        // Restrict: no se puede eliminar una empresa mientras tenga owners asociados —
+        // CompanyId es obligatorio e inmutable, no aplica poner null.
+        builder.HasOne<ManagementCompanyAgg>()
+            .WithMany()
+            .HasForeignKey(p => p.CompanyId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         // Campos propios del agregado
         builder.Property(p => p.Name)

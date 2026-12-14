@@ -10,6 +10,7 @@ public static class OwnerMapper
     {
         cnf.CreateMap<OwnerDto, OwnerAgg>()
             .ConstructUsing(src => new OwnerAgg(
+                src.CompanyId!.Value,
                 src.Name,
                 src.LastName,
                 src.DocumentType,
@@ -20,6 +21,7 @@ public static class OwnerMapper
                 src.ResponseTermsAndCondition,
                 src.MediaId
             ))
+            .ForMember(dest => dest.CompanyId, opt => opt.Ignore())
             .ForMember(dest => dest.Name, opt => opt.Ignore())
             .ForMember(dest => dest.LastName, opt => opt.Ignore())
             .ForMember(dest => dest.DocumentType, opt => opt.Ignore())
@@ -32,6 +34,7 @@ public static class OwnerMapper
 
         cnf.CreateMap<OwnerAgg, OwnerDto>()
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
+            .ForMember(dest => dest.CompanyId, opt => opt.MapFrom(src => src.CompanyId))
             .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
             .ForMember(dest => dest.LastName, opt => opt.MapFrom(src => src.LastName))
             .ForMember(dest => dest.DocumentType, opt => opt.MapFrom(src => src.DocumentType))

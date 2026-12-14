@@ -24,11 +24,13 @@ public abstract class EntityDBSets : DbContext
         modelBuilder.ApplyConfiguration(new GuestConfig());
         modelBuilder.ApplyConfiguration(new ManagementCompanyConfig());
 
-        // Multi-tenant: un usuario normal solo ve las estructuras de su propia empresa;
-        // un Administrator (usuario de plataforma) las ve todas. Solo PhysicalStructure
-        // tiene CompanyId por ahora — el resto de aggregates queda sin filtrar.
+        // Multi-tenant: un usuario normal solo ve las estructuras/owners de su propia
+        // empresa; un Administrator (usuario de plataforma) los ve todos.
         modelBuilder.Entity<PhysicalStructureAgg>()
             .HasQueryFilter(p => _currentUser.IsPlatformAdministrator || p.CompanyId == _currentUser.CompanyId);
+
+        modelBuilder.Entity<OwnerAgg>()
+            .HasQueryFilter(o => _currentUser.IsPlatformAdministrator || o.CompanyId == _currentUser.CompanyId);
     }
     public DbSet<PhysicalStructureAgg> PhysicalStructure { get; set; }
     public DbSet<DocumentAgg> Document { get; set; }

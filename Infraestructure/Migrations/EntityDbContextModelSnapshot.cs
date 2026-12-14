@@ -129,6 +129,9 @@ namespace Infraestructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -182,6 +185,8 @@ namespace Infraestructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
 
                     b.ToTable("Owner", (string)null);
                 });
@@ -375,6 +380,15 @@ namespace Infraestructure.Migrations
                         });
 
                     b.Navigation("GuestPermissions");
+                });
+
+            modelBuilder.Entity("Domain.BoundedContext.People.OwnerAgg", b =>
+                {
+                    b.HasOne("Domain.BoundedContext.Tenancy.ManagementCompanyAgg", null)
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.BoundedContext.Properties.PhysicalStructureAgg", b =>

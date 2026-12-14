@@ -134,12 +134,12 @@ public class AuthController : ControllerBase
 
     /// <summary>
     /// Lista TODOS los usuarios (sin paginar) que tienen el rol indicado — ej. los
-    /// "Property Administrator" de una empresa. Solo <c>Administrator</c> (plataforma,
-    /// puede indicar cualquier <paramref name="companyId"/> o ninguno para ver todas)
-    /// o <c>Company Administrator</c> (siempre acotado a su propia empresa — cualquier
-    /// <paramref name="companyId"/> que mande se ignora).
+    /// "Owner" de una empresa. Solo <c>Administrator</c> (plataforma, puede indicar
+    /// cualquier <paramref name="companyId"/> o ninguno para ver todas) o
+    /// <c>Company Administrator</c>/<c>Property Administrator</c> (siempre acotados a
+    /// su propia empresa — cualquier <paramref name="companyId"/> que manden se ignora).
     /// </summary>
-    [Authorize(Roles = "Administrator,Company Administrator")]
+    [Authorize(Roles = "Administrator,Company Administrator,Property Administrator")]
     [HttpGet("users/by-role")]
     public async Task<IActionResult> GetUsersByRole([FromQuery] string role, [FromQuery] Guid? companyId = null)
     {

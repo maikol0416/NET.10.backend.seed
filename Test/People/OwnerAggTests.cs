@@ -16,6 +16,7 @@ public class OwnerAggTests
     // ─────────────────────────────────────────────
 
     private static OwnerAgg CreateValid(
+        Guid? companyId = null,
         string name = "Juan",
         string lastName = "Perez",
         DocumentTypeEnum documentType = DocumentTypeEnum.CC,
@@ -25,7 +26,7 @@ public class OwnerAggTests
         int? idTermsAndCondition = 1,
         string responseTermsAndCondition = "Aceptado",
         string mediaId = "media-123") =>
-        new(name, lastName, documentType, documentNumber, phoneNumber, email, idTermsAndCondition, responseTermsAndCondition, mediaId);
+        new(companyId ?? Guid.NewGuid(), name, lastName, documentType, documentNumber, phoneNumber, email, idTermsAndCondition, responseTermsAndCondition, mediaId);
 
     // ─────────────────────────────────────────────
     // Happy Path
@@ -38,6 +39,7 @@ public class OwnerAggTests
         var agg = CreateValid();
 
         // Assert
+        agg.CompanyId.Should().NotBeEmpty();
         agg.Name.Should().Be("Juan");
         agg.LastName.Should().Be("Perez");
         agg.DocumentType.Should().Be(DocumentTypeEnum.CC);
@@ -65,6 +67,13 @@ public class OwnerAggTests
     // ─────────────────────────────────────────────
     // Guard Clauses — Invariantes
     // ─────────────────────────────────────────────
+
+    [Fact]
+    public void Constructor_WithEmptyCompanyId_ShouldThrowDomainException()
+    {
+        var act = () => CreateValid(companyId: Guid.Empty);
+        act.Should().ThrowExactly<DomainException>().WithMessage("*empresa*");
+    }
 
     [Theory]
     [InlineData(null)]
